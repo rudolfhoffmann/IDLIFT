@@ -355,6 +355,8 @@ def pamh(counts):
 # This ensures that stronger relationships are found first, even if CL is lower (no greedy search anymore).
 # ---------------------------------------------------------------------------
 
+SEQ_TEST_TWO_SIDED = False  # published behaviour: True (see testSEQvsPAND)
+
 _DOMINANCE_MIN  = 0.05  # Strictest threshold tried first, when significance is > 0.05 or CL < 0.95
 _DOMINANCE_STEP = 0.01  # Increment when relaxing toward (1 - significance)
 
@@ -455,6 +457,13 @@ def testSEQvsPAND(df, best_permutation, significance, tolerance):
 
     observed = [valid_seq_count, interruption_count]
     expected = [total - expected_interruptions, expected_interruptions]
+
+    # One-sided decision (2026-11-29): only MORE violations than expected count against SEQ.
+    # The published version ran a plain (two-sided) chi-square test, which also fires when there are
+    # FEWER violations than expected, so a violation-free sequence was labelled PAND at CL 0.9 / 0.95.
+    # Set SEQ_TEST_TWO_SIDED = True to reproduce the published behaviour.
+    if not SEQ_TEST_TWO_SIDED and interruption_count <= expected_interruptions:
+        return 'SEQ'
 
     chi2_stat, p_value = chisquare(observed, f_exp=expected)
 
