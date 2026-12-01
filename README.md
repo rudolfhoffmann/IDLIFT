@@ -112,6 +112,10 @@ print(learned_dft)
 
 ## Changelog
 
+The version used in the publication is tagged
+[`v1.0-paper`](https://github.com/rudolfhoffmann/IDLIFT/tree/v1.0-paper) (first upload, 2026-07-07).
+All later commits are changes made after the publication.
+
 - **2026-11-29:** SEQ-vs-PAND decision is now one-sided (fewer violations than expected is always SEQ).
   The published results at CL 0.999 are unaffected; at CL 0.9 and 0.95 gate recall rises.
   Set `SEQ_TEST_TWO_SIDED = True` (module-level flag in `IDLIFT.py`) to reproduce the published numbers.
